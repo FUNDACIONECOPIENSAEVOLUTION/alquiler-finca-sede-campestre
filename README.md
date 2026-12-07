@@ -1,11 +1,11 @@
 # ECOHOST · Finca sede campestre
-Panel de tarifas de Fundación Ecopiensa Evolution. Versión 0.1. El repositorio es público: no almacene contraseñas, claves API, enlaces privados iCal ni datos de huéspedes.
+Panel de tarifas de Fundación Ecopiensa Evolution. Versión 0.2. El repositorio es público: no almacene contraseñas, claves API, enlaces privados iCal ni datos de huéspedes.
 
 ## Uso
 - Abra index.html o publique la rama main en GitHub Pages (Settings > Pages > Deploy from branch > main / root). En Pages se edita y exporta el tarifario local, pero NO se publican precios en OTAs.
 - Para el conector local, clone el repositorio y ejecute `python3 server.py` (en Windows: `py server.py`). Abra http://127.0.0.1:8765. No requiere dependencias externas. No exponga el puerto en Internet.
 - La tarifa se guarda en el navegador; exporte JSON/CSV para respaldo. Cada origen/navegador tiene datos separados. No existe base de datos multiusuario todavía.
-- Tarifas autorizadas: 31/12/2026 mínimo COP 3.000.000; 01/01/2027 COP 1.000.000. Paquete exacto entrada 30/12/2026 salida 03/01/2027 COP 4.000.000, solo cotizador; no distribuir como descuento general. Otras fechas quedan sin definir. No se modifica ninguna reserva existente.
+- Tarifas autorizadas: 31/12/2026 COP 3.000.000 inicial (editable con confirmación si baja del mínimo anterior); 01/01/2027 COP 1.000.000. Paquete exacto entrada 30/12/2026 salida 03/01/2027 COP 4.000.000, solo cotizador; no distribuir como descuento general. Otras fechas quedan sin definir. Calendario mensual navegable, selección de una noche o rangos, edición del paquete y actualización inmediata local. Los cambios conservan el almacenamiento de v0.1. No se modifica ninguna reserva existente.
 
 ## Publicar precios reales (opcional; requiere cuenta)
 Booking.com y Airbnb requieren proveedor autorizado y mapeo. Se implementó un conector experimental Channex API, no una conexión activa. Channex es de pago y requiere onboarding/certificación y autorización de canales. No se contrata nada automáticamente. Alternativas: otro channel manager aprobado, o actualizar manualmente. iCal solo bloquea fechas; no sincroniza precios y tiene retrasos.

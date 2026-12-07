@@ -10,7 +10,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PORT = 8765
-MINIMUM = {"2026-12-31": 3000000}
 UUID = re.compile(r"^[0-9a-fA-F-]{36}$")
 
 def build_payload(body, property_id, plan_ids):
@@ -26,7 +25,7 @@ def build_payload(body, property_id, plan_ids):
     for day, rate in sorted(rates.items()):
         if dt.date.fromisoformat(day).isoformat() != day or dt.date.fromisoformat(day) < today:
             raise ValueError("Fecha inválida o pasada: " + day)
-        if type(rate) is not int or not max(1, MINIMUM.get(day, 1)) <= rate <= 100000000:
+        if type(rate) is not int or not 1 <= rate <= 100000000:
             raise ValueError("Tarifa inválida: " + day)
         for plan in plan_ids:
             values.append({"property_id": property_id, "rate_plan_id": plan,
